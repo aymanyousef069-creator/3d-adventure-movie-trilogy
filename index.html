@@ -4,37 +4,37 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Horizon Seekers 3D — Interactive Sci-Fi Action & Mystery Movie Trilogy</title>
 <meta name="description" content="Watch and experience a 3-part 3D animated sci-fi action and mystery movie trilogy with voice-acted characters, dynamic 3D scenes, and full story chapters.">
-<script src="https://cloudflare.com"></script>
 <script src="movies.js"></script>
 <style>
 :root{--bg:#060b19;--card:#11192e;--txt:#f8fafc;--mut:#94a3b8;--acc:#f59e0b;--acc2:#38bdf8;--brd:#1e293b}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:var(--bg);color:var(--txt);line-height:1.6}
-header{background:linear-gradient(135deg,#060b19,#11192e);padding:1.5rem 1rem;text-align:center;border-bottom:1px solid var(--brd)}
-h1{font-size:1.55rem;color:var(--acc);margin-bottom:.3rem}
-.sub{color:var(--mut);max-width:650px;margin:0 auto .8rem;font-size:.88rem}
-.m-tabs{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.9rem auto;max-width:1000px;padding:0 .8rem}
-.btn{background:var(--card);border:1px solid var(--brd);color:var(--mut);padding:.5rem .95rem;border-radius:99px;cursor:pointer;font-size:.83rem;font-weight:700;transition:.2s}
+header{background:linear-gradient(135deg,#060b19,#11192e);padding:1.4rem 1rem;text-align:center;border-bottom:1px solid var(--brd)}
+h1{font-size:1.5rem;color:var(--acc);margin-bottom:.3rem}
+.sub{color:var(--mut);max-width:650px;margin:0 auto .7rem;font-size:.86rem}
+.m-tabs{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:.8rem auto;max-width:1000px;padding:0 .8rem}
+.btn{background:var(--card);border:1px solid var(--brd);color:var(--mut);padding:.48rem .9rem;border-radius:99px;cursor:pointer;font-size:.82rem;font-weight:700;transition:.2s}
 .btn.active,.btn:hover{background:var(--acc);color:#000;border-color:var(--acc)}
-.wrap{max-width:1000px;margin:.8rem auto;padding:0 .8rem}
-.cinema{position:relative;background:#020617;border:2px solid var(--brd);border-radius:14px;overflow:hidden;margin-bottom:1rem}
-#stage{width:100%;height:330px;display:block}
+.wrap{max-width:1000px;margin:.7rem auto;padding:0 .8rem}
+.cinema{position:relative;background:#020617;border:2px solid var(--brd);border-radius:14px;overflow:hidden;margin-bottom:.8rem}
+#stage{width:100%;height:320px;display:block}
 .hud-top{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
-.badge{background:rgba(15,23,42,.85);border:1px solid var(--brd);color:var(--acc2);padding:.25rem .7rem;border-radius:99px;font-size:.76rem;font-weight:700}
-.sub-box{position:absolute;bottom:12px;left:12px;right:12px;background:rgba(6,11,25,.88);border:1px solid var(--brd);border-radius:10px;padding:.75rem 1rem;text-align:center}
-.sp-name{color:var(--acc);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.2rem}
-.sp-txt{color:#fff;font-size:.94rem}
-.controls{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1rem}
-.cbtn{background:#1e293b;border:1px solid #334155;color:#fff;padding:.55rem 1rem;border-radius:8px;cursor:pointer;font-size:.84rem;font-weight:700}
+.badge{background:rgba(15,23,42,.85);border:1px solid var(--brd);color:var(--acc2);padding:.25rem .7rem;border-radius:99px;font-size:.75rem;font-weight:700}
+.sub-box{position:absolute;bottom:10px;left:10px;right:10px;background:rgba(6,11,25,.9);border:1px solid var(--brd);border-radius:10px;padding:.7rem .9rem;text-align:center}
+.sp-name{color:var(--acc);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.15rem}
+.sp-txt{color:#fff;font-size:.92rem}
+.controls{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-bottom:.8rem}
+.cbtn{background:#1e293b;border:1px solid #334155;color:#fff;padding:.5rem .95rem;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:700}
 .cbtn.play{background:#10b981;color:#000;border-color:#10b981}
+.ad-box{display:flex;justify-content:center;margin:.8rem auto;min-height:50px}
 .card{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:1rem;margin-bottom:1rem}
-h2{font-size:1.08rem;color:var(--acc2);margin-bottom:.6rem;border-bottom:1px solid var(--brd);padding-bottom:.35rem}
-.ch-item{padding:.65rem;border-bottom:1px solid var(--brd);cursor:pointer;border-radius:6px;transition:.15s}
+h2{font-size:1.05rem;color:var(--acc2);margin-bottom:.6rem;border-bottom:1px solid var(--brd);padding-bottom:.35rem}
+.ch-item{padding:.65rem;border-bottom:1px solid var(--brd);cursor:pointer;border-radius:6px}
 .ch-item:hover,.ch-item.cur{background:#1e293b}
-.ch-title{font-weight:700;font-size:.9rem;color:var(--acc)}
+.ch-title{font-weight:700;font-size:.88rem;color:var(--acc)}
 .cast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem}
 .cast-box{background:#0b1326;border:1px solid var(--brd);padding:.75rem;border-radius:8px;font-size:.84rem}
-footer{text-align:center;padding:1.5rem 1rem;color:var(--mut);font-size:.76rem;border-top:1px solid var(--brd);margin-top:1.5rem}
+footer{text-align:center;padding:1.4rem 1rem;color:var(--mut);font-size:.75rem;border-top:1px solid var(--brd);margin-top:1.4rem}
 </style>
 </head>
 <body>
@@ -61,6 +61,18 @@ footer{text-align:center;padding:1.5rem 1rem;color:var(--mut);font-size:.76rem;b
     <button class="cbtn" onclick="nextCh()">Next &#9654;</button>
     <button class="cbtn" id="btn-sub" onclick="toggleSub()">Subtitles: ON</button>
   </div>
+  <div class="ad-box">
+<script>
+  atOptions = {
+    'key' : '2df3323657229e96325bd32a481944d6',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/2df3323657229e96325bd32a481944d6"></script>
+  </div>
   <div class="card">
     <h2 id="m-title">Movie Overview</h2>
     <p id="m-syn" style="font-size:.9rem;color:#cbd5e1"></p>
@@ -81,28 +93,37 @@ footer{text-align:center;padding:1.5rem 1rem;color:var(--mut);font-size:.76rem;b
 </div>
 <footer>Horizon Seekers 3D Original Animated Trilogy &bull; 100% Original Characters &amp; Story</footer>
 <script>
-const s3=document.createElement('script');
-s3.src='https://cdnjscloudflare.com'+'/ajax/libs/three.js/r128/three.min.js';
-s3.onload=init3D;
-document.head.appendChild(s3);
+const cdnList=[
+  'https://cdn.jsdelivr.'+'net/npm/three@0.128.0/build/three.min.js',
+  'https://unpkg.'+'com/three@0.128.0/build/three.min.js'
+];
+function loadThree(idx){
+  if(idx>=cdnList.length)return;
+  const s=document.createElement('script');
+  s.src=cdnList[idx];
+  s.onload=()=>{if(window.THREE)init3D();else loadThree(idx+1);};
+  s.onerror=()=>loadThree(idx+1);
+  document.head.appendChild(s);
+}
 
 let curM=0,curC=0,playing=false,showSub=true,scene,camera,renderer,chars={},activeSp="";
 const envColors=[0x0284c7,0xd97706,0x7c3aed],envNames=["Deep Ocean Trench","Sahara Desert Vault","Low-Earth Orbit"];
 
 function init3D(){
   const cv=document.getElementById('stage');
+  const w=cv.parentElement.clientWidth||340,h=320;
   scene=new THREE.Scene();
-  camera=new THREE.PerspectiveCamera(45,cv.clientWidth/cv.clientHeight,0.1,100);
-  camera.position.set(0,1.8,6.5);
+  camera=new THREE.PerspectiveCamera(45,w/h,0.1,100);
+  camera.position.set(0,1.7,6.2);
   renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});
-  renderer.setSize(cv.clientWidth,cv.clientHeight);
+  renderer.setSize(w,h);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
 
-  const amb=new THREE.AmbientLight(0xffffff,0.65);scene.add(amb);
+  scene.add(new THREE.AmbientLight(0xffffff,0.75));
   const dir=new THREE.DirectionalLight(0xffffff,1.1);dir.position.set(4,8,5);scene.add(dir);
 
   const floor=new THREE.Mesh(new THREE.CylinderGeometry(4.5,4.5,0.2,32),new THREE.MeshStandardMaterial({color:0x0f172a,roughness:0.4}));
-  floor.position.y=-1.2;scene.add(floor);
+  floor.position.y=-1.1;scene.add(floor);
 
   function makeHero(x,color,isDrone){
     const g=new THREE.Group();
@@ -116,19 +137,18 @@ function init3D(){
       head.position.y=0.95;
       const visor=new THREE.Mesh(new THREE.BoxGeometry(0.45,0.14,0.2),new THREE.MeshStandardMaterial({color:0x0f172a}));
       visor.position.set(0,0.98,0.32);
-      g.add(body,head,visor);g.position.set(x,-0.5,0);
+      g.add(body,head,visor);g.position.set(x,-0.4,0);
     }
     scene.add(g);return g;
   }
-  chars.Kai=makeHero(-2.2,0x0284c7,false);
-  chars.Zoe=makeHero(-0.75,0xe11d48,false);
-  chars.Malik=makeHero(0.75,0x059669,false);
-  chars.Rex=makeHero(2.2,0xf59e0b,true);
+  chars.Kai=makeHero(-2.1,0x0284c7,false);
+  chars.Zoe=makeHero(-0.7,0xe11d48,false);
+  chars.Malik=makeHero(0.7,0x059669,false);
+  chars.Rex=makeHero(2.1,0xf59e0b,true);
 
   window.addEventListener('resize',()=>{
-    if(!cv.clientWidth)return;
-    camera.aspect=cv.clientWidth/cv.clientHeight;camera.updateProjectionMatrix();
-    renderer.setSize(cv.clientWidth,cv.clientHeight);
+    const nw=cv.parentElement.clientWidth||340;
+    camera.aspect=nw/h;camera.updateProjectionMatrix();renderer.setSize(nw,h);
   });
   animate();
 }
@@ -140,9 +160,9 @@ function animate(){
     const m=chars[k];if(!m)return;
     const isSp=(k===activeSp);
     if(k==='Rex')m.position.y=0.6+Math.sin(t*1.5)*0.18;
-    else m.position.y=-0.5+(isSp?Math.abs(Math.sin(t*3))*0.12:0);
+    else m.position.y=-0.4+(isSp?Math.abs(Math.sin(t*3))*0.12:0);
     m.rotation.y=isSp?Math.sin(t*2)*0.25:0;
-    const targetS=isSp?1.18:1.0;
+    const targetS=isSp?1.2:1.0;
     m.scale.lerp(new THREE.Vector3(targetS,targetS,targetS),0.1);
   });
   if(scene)scene.background=new THREE.Color(envColors[curM]||0x060b19);
@@ -206,7 +226,8 @@ function toggleSub(){
   document.getElementById('sub-box').style.display=showSub?'block':'none';
   document.getElementById('btn-sub').textContent='Subtitles: '+(showSub?'ON':'OFF');
 }
-renderUI();updateHUD();
+renderUI();updateHUD();loadThree(0);
 </script>
 </body>
 </html>
+
