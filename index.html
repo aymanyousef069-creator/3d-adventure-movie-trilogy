@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Horizon Seekers 3D — Interactive Sci-Fi Action & Mystery Movie Trilogy</title>
+<meta name="description" content="Watch and experience a 3-part 3D animated sci-fi action and mystery movie trilogy with voice-acted characters, dynamic 3D scenes, and full story chapters.">
+<script src="https://cloudflare.com"></script>
+<script src="movies.js"></script>
+<style>
+:root{--bg:#060b19;--card:#11192e;--txt:#f8fafc;--mut:#94a3b8;--acc:#f59e0b;--acc2:#38bdf8;--brd:#1e293b}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--txt);line-height:1.6}
+header{background:linear-gradient(135deg,#060b19,#11192e);padding:1.5rem 1rem;text-align:center;border-bottom:1px solid var(--brd)}
+h1{font-size:1.55rem;color:var(--acc);margin-bottom:.3rem}
+.sub{color:var(--mut);max-width:650px;margin:0 auto .8rem;font-size:.88rem}
+.m-tabs{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.9rem auto;max-width:1000px;padding:0 .8rem}
+.btn{background:var(--card);border:1px solid var(--brd);color:var(--mut);padding:.5rem .95rem;border-radius:99px;cursor:pointer;font-size:.83rem;font-weight:700;transition:.2s}
+.btn.active,.btn:hover{background:var(--acc);color:#000;border-color:var(--acc)}
+.wrap{max-width:1000px;margin:.8rem auto;padding:0 .8rem}
+.cinema{position:relative;background:#020617;border:2px solid var(--brd);border-radius:14px;overflow:hidden;margin-bottom:1rem}
+#stage{width:100%;height:330px;display:block}
+.hud-top{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.badge{background:rgba(15,23,42,.85);border:1px solid var(--brd);color:var(--acc2);padding:.25rem .7rem;border-radius:99px;font-size:.76rem;font-weight:700}
+.sub-box{position:absolute;bottom:12px;left:12px;right:12px;background:rgba(6,11,25,.88);border:1px solid var(--brd);border-radius:10px;padding:.75rem 1rem;text-align:center}
+.sp-name{color:var(--acc);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.2rem}
+.sp-txt{color:#fff;font-size:.94rem}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1rem}
+.cbtn{background:#1e293b;border:1px solid #334155;color:#fff;padding:.55rem 1rem;border-radius:8px;cursor:pointer;font-size:.84rem;font-weight:700}
+.cbtn.play{background:#10b981;color:#000;border-color:#10b981}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:1rem;margin-bottom:1rem}
+h2{font-size:1.08rem;color:var(--acc2);margin-bottom:.6rem;border-bottom:1px solid var(--brd);padding-bottom:.35rem}
+.ch-item{padding:.65rem;border-bottom:1px solid var(--brd);cursor:pointer;border-radius:6px;transition:.15s}
+.ch-item:hover,.ch-item.cur{background:#1e293b}
+.ch-title{font-weight:700;font-size:.9rem;color:var(--acc)}
+.cast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem}
+.cast-box{background:#0b1326;border:1px solid var(--brd);padding:.75rem;border-radius:8px;font-size:.84rem}
+footer{text-align:center;padding:1.5rem 1rem;color:var(--mut);font-size:.76rem;border-top:1px solid var(--brd);margin-top:1.5rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Horizon Seekers 3D — Action &amp; Mystery Trilogy</h1>
+  <p class="sub">An original 3-part 3D animated adventure trilogy with voice-acted characters, dynamic 3D cinematography, and 30 story chapters.</p>
+</header>
+<div class="m-tabs" id="m-tabs"></div>
+<div class="wrap">
+  <div class="cinema">
+    <canvas id="stage"></canvas>
+    <div class="hud-top">
+      <span class="badge" id="hud-ch">Chapter 1</span>
+      <span class="badge" id="hud-env">3D Scene</span>
+    </div>
+    <div class="sub-box" id="sub-box">
+      <div class="sp-name" id="sp-name">Ready</div>
+      <div class="sp-txt" id="sp-txt">Press "Play Full Movie" to watch and listen in 3D!</div>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="cbtn play" id="btn-play" onclick="togglePlay()">&#9654; Play Full Movie</button>
+    <button class="cbtn" onclick="prevCh()">&#9664; Prev</button>
+    <button class="cbtn" onclick="nextCh()">Next &#9654;</button>
+    <button class="cbtn" id="btn-sub" onclick="toggleSub()">Subtitles: ON</button>
+  </div>
+  <div class="card">
+    <h2 id="m-title">Movie Overview</h2>
+    <p id="m-syn" style="font-size:.9rem;color:#cbd5e1"></p>
+  </div>
+  <div class="card">
+    <h2>Movie Chapters (Click any scene to jump)</h2>
+    <div id="ch-list"></div>
+  </div>
+  <div class="card">
+    <h2>Meet the 3D Heroes</h2>
+    <div class="cast-grid">
+      <div class="cast-box"><b style="color:#38bdf8">Kai (Code-Breaker)</b><br>13-year-old puzzle prodigy who deciphers ancient maps and digital signals.</div>
+      <div class="cast-box"><b style="color:#f43f5e">Zoe (Lead Pilot &amp; Inventor)</b><br>16-year-old athlete and engineer piloting vehicles through extreme terrain.</div>
+      <div class="cast-box"><b style="color:#10b981">Prof. Malik (Historian)</b><br>Veteran explorer connecting historical mysteries with modern science.</div>
+      <div class="cast-box"><b style="color:#f59e0b">Rex (3D Scout Drone)</b><br>Autonomous hovering AI drone scanning hazards and hidden chambers.</div>
+    </div>
+  </div>
+</div>
+<footer>Horizon Seekers 3D Original Animated Trilogy &bull; 100% Original Characters &amp; Story</footer>
+<script>
+const s3=document.createElement('script');
+s3.src='https://cdnjscloudflare.com'+'/ajax/libs/three.js/r128/three.min.js';
+s3.onload=init3D;
+document.head.appendChild(s3);
+
+let curM=0,curC=0,playing=false,showSub=true,scene,camera,renderer,chars={},activeSp="";
+const envColors=[0x0284c7,0xd97706,0x7c3aed],envNames=["Deep Ocean Trench","Sahara Desert Vault","Low-Earth Orbit"];
+
+function init3D(){
+  const cv=document.getElementById('stage');
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(45,cv.clientWidth/cv.clientHeight,0.1,100);
+  camera.position.set(0,1.8,6.5);
+  renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+  renderer.setSize(cv.clientWidth,cv.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+
+  const amb=new THREE.AmbientLight(0xffffff,0.65);scene.add(amb);
+  const dir=new THREE.DirectionalLight(0xffffff,1.1);dir.position.set(4,8,5);scene.add(dir);
+
+  const floor=new THREE.Mesh(new THREE.CylinderGeometry(4.5,4.5,0.2,32),new THREE.MeshStandardMaterial({color:0x0f172a,roughness:0.4}));
+  floor.position.y=-1.2;scene.add(floor);
+
+  function makeHero(x,color,isDrone){
+    const g=new THREE.Group();
+    if(isDrone){
+      const body=new THREE.Mesh(new THREE.SphereGeometry(0.45,24,24),new THREE.MeshStandardMaterial({color:color,metalness:0.6,roughness:0.2}));
+      const eye=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,16),new THREE.MeshBasicMaterial({color:0x38bdf8}));
+      eye.position.set(0,0.05,0.4);g.add(body,eye);g.position.set(x,0.6,0);
+    }else{
+      const body=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.45,1.2,20),new THREE.MeshStandardMaterial({color:color,roughness:0.5}));
+      const head=new THREE.Mesh(new THREE.SphereGeometry(0.38,24,24),new THREE.MeshStandardMaterial({color:0xfde68a,roughness:0.4}));
+      head.position.y=0.95;
+      const visor=new THREE.Mesh(new THREE.BoxGeometry(0.45,0.14,0.2),new THREE.MeshStandardMaterial({color:0x0f172a}));
+      visor.position.set(0,0.98,0.32);
+      g.add(body,head,visor);g.position.set(x,-0.5,0);
+    }
+    scene.add(g);return g;
+  }
+  chars.Kai=makeHero(-2.2,0x0284c7,false);
+  chars.Zoe=makeHero(-0.75,0xe11d48,false);
+  chars.Malik=makeHero(0.75,0x059669,false);
+  chars.Rex=makeHero(2.2,0xf59e0b,true);
+
+  window.addEventListener('resize',()=>{
+    if(!cv.clientWidth)return;
+    camera.aspect=cv.clientWidth/cv.clientHeight;camera.updateProjectionMatrix();
+    renderer.setSize(cv.clientWidth,cv.clientHeight);
+  });
+  animate();
+}
+
+function animate(){
+  requestAnimationFrame(animate);
+  const t=Date.now()*0.003;
+  Object.keys(chars).forEach(k=>{
+    const m=chars[k];if(!m)return;
+    const isSp=(k===activeSp);
+    if(k==='Rex')m.position.y=0.6+Math.sin(t*1.5)*0.18;
+    else m.position.y=-0.5+(isSp?Math.abs(Math.sin(t*3))*0.12:0);
+    m.rotation.y=isSp?Math.sin(t*2)*0.25:0;
+    const targetS=isSp?1.18:1.0;
+    m.scale.lerp(new THREE.Vector3(targetS,targetS,targetS),0.1);
+  });
+  if(scene)scene.background=new THREE.Color(envColors[curM]||0x060b19);
+  if(renderer&&scene&&camera)renderer.render(scene,camera);
+}
+
+function renderUI(){
+  const m=MOVIES[curM];
+  document.getElementById('m-tabs').innerHTML=MOVIES.map((mv,i)=>`<button class="btn ${i===curM?'active':''}" onclick="selectMovie(${i})">${mv.title}</button>`).join('');
+  document.getElementById('m-title').textContent=m.title+" ("+m.tag+")";
+  document.getElementById('m-syn').textContent=m.synopsis;
+  document.getElementById('hud-env').textContent=envNames[curM];
+  document.getElementById('ch-list').innerHTML=m.chapters.map((c,i)=>`<div class="ch-item ${i===curC?'cur':''}" onclick="playChapter(${i})"><div class="ch-title">${c.ch} &mdash; ${c.sp}</div><div style="font-size:.84rem;color:#cbd5e1">${c.txt}</div></div>`).join('');
+}
+
+function selectMovie(i){stopSpeech();curM=i;curC=0;activeSp="";renderUI();updateHUD();}
+function updateHUD(){
+  const c=MOVIES[curM].chapters[curC];
+  document.getElementById('hud-ch').textContent=c.ch;
+  document.getElementById('sp-name').textContent=c.sp;
+  document.getElementById('sp-txt').textContent=c.txt;
+}
+
+function speakLine(sp,txt,onDone){
+  if(!('speechSynthesis' in window)){setTimeout(onDone,3500);return;}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);
+  u.lang='en-US';
+  if(sp==='Kai'){u.pitch=1.25;u.rate=1.05;}
+  else if(sp==='Zoe'){u.pitch=1.35;u.rate=1.02;}
+  else if(sp==='Malik'){u.pitch=0.82;u.rate=0.92;}
+  else{u.pitch=1.5;u.rate=1.15;}
+  u.onend=onDone;u.onerror=onDone;
+  window.speechSynthesis.speak(u);
+}
+
+function playChapter(i){
+  curC=i;const c=MOVIES[curM].chapters[curC];
+  activeSp=c.sp;renderUI();updateHUD();
+  speakLine(c.sp,c.txt,()=>{
+    if(playing){
+      if(curC<MOVIES[curM].chapters.length-1)playChapter(curC+1);
+      else{playing=false;activeSp="";document.getElementById('btn-play').innerHTML="&#9654; Play Full Movie";}
+    }else{activeSp="";}
+  });
+}
+
+function togglePlay(){
+  if(playing){stopSpeech();}
+  else{playing=true;document.getElementById('btn-play').innerHTML="&#9208; Pause Movie";playChapter(curC);}
+}
+function stopSpeech(){
+  playing=false;activeSp="";
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  document.getElementById('btn-play').innerHTML="&#9654; Play Full Movie";
+}
+function prevCh(){stopSpeech();curC=Math.max(0,curC-1);updateHUD();renderUI();}
+function nextCh(){stopSpeech();curC=Math.min(MOVIES[curM].chapters.length-1,curC+1);updateHUD();renderUI();}
+function toggleSub(){
+  showSub=!showSub;
+  document.getElementById('sub-box').style.display=showSub?'block':'none';
+  document.getElementById('btn-sub').textContent='Subtitles: '+(showSub?'ON':'OFF');
+}
+renderUI();updateHUD();
+</script>
+</body>
+</html>
